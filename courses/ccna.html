@@ -624,7 +624,24 @@ footer {
 
     </section>
 
-   
+    <div id="lessonContent"></div>
+
+    <div class="lesson-navigation">
+
+        <button class="nav-btn" id="previousBtn" onclick="changeLesson(-1)">
+            ← Previous Lesson
+        </button>
+
+        <button class="complete-btn" id="completeBtn" onclick="markComplete()">
+            ✓ Mark as Complete
+        </button>
+
+        <button class="nav-btn next" id="nextBtn" onclick="changeLesson(1)">
+            Next Lesson →
+        </button>
+
+    </div>
+
 <section class="quiz-box" id="ccnaQuiz">
 
     <h2>Module 01 Assessment</h2>
@@ -643,24 +660,6 @@ footer {
     <div class="quiz-result" id="quizResult"></div>
 
 </section>
-    
-    <div id="lessonContent"></div>
-
-    <div class="lesson-navigation">
-
-        <button class="nav-btn" id="previousBtn" onclick="changeLesson(-1)">
-            ← Previous Lesson
-        </button>
-
-        <button class="complete-btn" id="completeBtn" onclick="markComplete()">
-            ✓ Mark as Complete
-        </button>
-
-        <button class="nav-btn next" id="nextBtn" onclick="changeLesson(1)">
-            Next Lesson →
-        </button>
-
-    </div>
 
 </main>
 </div>
@@ -1024,6 +1023,8 @@ function openLesson(index) {
 
 }
 
+const quizQuestions = [
+
 {
 question: "What is a computer network?",
 options: [
@@ -1258,10 +1259,6 @@ function retryQuiz() {
     document.getElementById("quizResult").style.display = "none";
 
 }
-    document.getElementById("sidebar").classList.remove("open");
-
-    window.scrollTo({top: 0, behavior: "smooth"});
-}
 
 function changeLesson(direction) {
 
@@ -1323,6 +1320,7 @@ function toggleMenu() {
 }
 
 renderLesson();
+renderQuiz();
 
 </script>
 
