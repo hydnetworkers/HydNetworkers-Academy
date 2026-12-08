@@ -1,0 +1,201 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HydNetworkers Academy</title>
+    <meta name="description" content="Learn networking, CCNA, CCNP and cybersecurity with HydNetworkers Academy.">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #071321;
+            color: white;
+        }
+
+        header {
+            padding: 22px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #19364c;
+        }
+
+        .logo {
+            color: #29b6f6;
+            font-size: 25px;
+            font-weight: bold;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 22px;
+        }
+
+        .hero {
+            min-height: 75vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 50px 20px;
+            background: linear-gradient(135deg, #071321, #103653);
+        }
+
+        .hero h1 {
+            font-size: clamp(35px, 6vw, 60px);
+            margin-bottom: 20px;
+        }
+
+        .hero h1 span {
+            color: #29b6f6;
+        }
+
+        .hero p {
+            color: #b5c8d8;
+            max-width: 650px;
+            line-height: 1.8;
+        }
+
+        .button {
+            display: inline-block;
+            margin-top: 30px;
+            padding: 14px 28px;
+            background: #149edb;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: bold;
+        }
+
+        .courses {
+            padding: 60px 8%;
+            text-align: center;
+        }
+
+        .courses h2 {
+            font-size: 32px;
+            margin-bottom: 30px;
+        }
+
+        .course-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+        }
+
+        .course {
+            background: #10243a;
+            padding: 30px 20px;
+            border: 1px solid #20425e;
+            border-radius: 10px;
+        }
+
+        .course h3 {
+            color: #29b6f6;
+            margin-bottom: 12px;
+        }
+
+        .course p {
+            color: #b5c8d8;
+            line-height: 1.6;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            color: #9eb4c6;
+            border-top: 1px solid #19364c;
+        }
+
+        @media (max-width: 600px) {
+            header {
+                flex-direction: column;
+                gap: 18px;
+            }
+
+            nav a {
+                margin: 0 7px;
+                font-size: 13px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">HYDNETWORKERS</div>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="#courses">Courses</a>
+        <a href="#about">About</a>
+    </nav>
+</header>
+
+<section class="hero">
+    <h1>Master <span>Networking</span></h1>
+
+    <p>
+        Learn computer networking, Cisco technologies,
+        cybersecurity and practical network engineering
+        through structured courses and hands-on projects.
+    </p>
+
+    <a href="#courses" class="button">Explore Courses</a>
+</section>
+
+<section class="courses" id="courses">
+    <h2>Explore Our Courses</h2>
+
+    <div class="course-grid">
+
+        <div class="course">
+            <h3>CCNA 200-301</h3>
+            <p>Learn networking fundamentals, routing,
+            switching and network configuration.</p>
+        </div>
+
+        <div class="course">
+            <h3>CCNP</h3>
+            <p>Explore advanced enterprise networking
+            and professional network technologies.</p>
+        </div>
+
+        <div class="course">
+            <h3>Cybersecurity</h3>
+            <p>Learn network security fundamentals,
+            protection and security concepts.</p>
+        </div>
+
+        <div class="course">
+            <h3>Practical Labs</h3>
+            <p>Explore Cisco Packet Tracer, GNS3
+            and EVE-NG lab projects.</p>
+        </div>
+
+    </div>
+</section>
+
+<section class="courses" id="about">
+    <h2>About HydNetworkers</h2>
+    <p>Our mission is to make networking education
+    accessible through structured learning and practical training.</p>
+</section>
+
+<footer>
+    © 2026 HydNetworkers Academy. All Rights Reserved.
+</footer>
+
+</body>
+</html>
