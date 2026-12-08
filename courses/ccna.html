@@ -1006,16 +1006,23 @@ function renderLesson() {
 
 }
 
+
 function openLesson(index) {
 
     if(index < 0 || index >= lessons.length) return;
 
     currentLesson = index;
 
-  renderLesson();
-renderQuiz();
+    renderLesson();
 
-const quizQuestions = [
+    document.getElementById("sidebar").classList.remove("open");
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+
+}
 
 {
 question: "What is a computer network?",
