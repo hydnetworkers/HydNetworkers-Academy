@@ -4,96 +4,964 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>CCNA 200-301 | HydNetworkers</title>
+<title>CCNA Learning Center | HydNetworkers</title>
+
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Arial,sans-serif;background:#071321;color:white}
-header{padding:22px 8%;background:#0b1c2e;border-bottom:1px solid #23415b}
-.logo{color:#29b6f6;font-size:24px;font-weight:bold}
-a{color:#29b6f6;text-decoration:none}
-.hero{text-align:center;padding:75px 20px;background:linear-gradient(135deg,#071321,#103653)}
-.hero h1{font-size:42px;margin-bottom:15px}
-.hero p{color:#b5c8d8;line-height:1.8}
-.container{max-width:1000px;margin:auto;padding:45px 20px}
-h2{margin-bottom:20px;color:#29b6f6}
-.module{background:#10243a;border:1px solid #20425e;padding:22px;border-radius:9px;margin-bottom:15px}
-.module h3{margin-bottom:10px}
-.module p{color:#b5c8d8;line-height:1.7}
-.demo{display:inline-block;background:#149edb;color:white;padding:12px 22px;border-radius:6px;margin-top:20px}
-footer{text-align:center;padding:25px;border-top:1px solid #19364c;color:#9eb4c6}
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #071321;
+    color: #fff;
+}
+
+header {
+    height: 68px;
+    background: #0b1c2e;
+    border-bottom: 1px solid #203b54;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 25px;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.logo {
+    color: #29b6f6;
+    font-size: 21px;
+    font-weight: bold;
+}
+
+.header-links {
+    display: flex;
+    gap: 22px;
+}
+
+.header-links a {
+    color: #c7d8e8;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.header-links a:hover {
+    color: #29b6f6;
+}
+
+.menu-btn {
+    display: none;
+    background: none;
+    color: white;
+    border: none;
+    font-size: 25px;
+    cursor: pointer;
+}
+
+.layout {
+    display: flex;
+    min-height: calc(100vh - 68px);
+}
+
+/* SIDEBAR */
+
+.sidebar {
+    width: 290px;
+    background: #0b1c2e;
+    border-right: 1px solid #203b54;
+    padding: 25px 17px;
+    flex-shrink: 0;
+}
+
+.course-label {
+    font-size: 12px;
+    color: #29b6f6;
+    letter-spacing: 1px;
+    margin-bottom: 12px;
+}
+
+.sidebar h3 {
+    font-size: 18px;
+    margin-bottom: 9px;
+}
+
+.sidebar-info {
+    font-size: 12px;
+    color: #92a9bd;
+    margin-bottom: 25px;
+    line-height: 1.6;
+}
+
+.progress-text {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    color: #b5c8d8;
+    margin-bottom: 9px;
+}
+
+.progress-bg {
+    height: 7px;
+    background: #243a50;
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 28px;
+}
+
+.progress-fill {
+    height: 100%;
+    width: 0%;
+    background: #29b6f6;
+    transition: .3s;
+}
+
+.section-title {
+    color: #8fa8be;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    margin: 20px 0 12px;
+}
+
+.lesson-list {
+    list-style: none;
+}
+
+.lesson-list li {
+    margin-bottom: 5px;
+}
+
+.lesson-btn {
+    display: flex;
+    width: 100%;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 10px;
+    background: transparent;
+    color: #b5c8d8;
+    border: none;
+    border-radius: 7px;
+    text-align: left;
+    font-size: 13px;
+    cursor: pointer;
+    line-height: 1.4;
+}
+
+.lesson-btn:hover {
+    background: #142d44;
+    color: white;
+}
+
+.lesson-btn.active {
+    background: #123957;
+    color: #38bdf8;
+    border-left: 3px solid #29b6f6;
+}
+
+.lesson-number {
+    min-width: 24px;
+    color: #829db5;
+}
+
+.lesson-check {
+    margin-left: auto;
+    color: #4ade80;
+}
+
+.locked {
+    opacity: .45;
+    cursor: not-allowed;
+}
+
+/* MAIN CONTENT */
+
+.main {
+    flex: 1;
+    padding: 35px;
+    min-width: 0;
+    max-width: 1100px;
+}
+
+.breadcrumb {
+    font-size: 13px;
+    color: #8da7bd;
+    margin-bottom: 22px;
+}
+
+.breadcrumb span {
+    color: #29b6f6;
+}
+
+.lesson-heading {
+    margin-bottom: 25px;
+}
+
+.lesson-heading h1 {
+    font-size: 31px;
+    margin-bottom: 12px;
+}
+
+.lesson-heading p {
+    color: #a8bed1;
+    line-height: 1.7;
+    font-size: 14px;
+}
+
+.lesson-meta {
+    display: flex;
+    gap: 18px;
+    flex-wrap: wrap;
+    margin-top: 15px;
+    font-size: 12px;
+    color: #8fa8be;
+}
+
+/* VIDEO */
+
+.video-box {
+    background: #020b14;
+    border: 1px solid #24435e;
+    border-radius: 12px;
+    min-height: 300px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    margin-bottom: 30px;
+    padding: 25px;
+}
+
+.video-content {
+    max-width: 450px;
+}
+
+.play-icon {
+    width: 65px;
+    height: 65px;
+    border-radius: 50%;
+    background: #123957;
+    color: #38bdf8;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: auto auto 18px;
+    font-size: 27px;
+}
+
+.video-content h3 {
+    margin-bottom: 10px;
+}
+
+.video-content p {
+    font-size: 13px;
+    color: #92a9bd;
+    line-height: 1.7;
+}
+
+/* LESSON CONTENT */
+
+.content-card {
+    background: #10243a;
+    border: 1px solid #20425e;
+    border-radius: 10px;
+    padding: 25px;
+    margin-bottom: 20px;
+}
+
+.content-card h2 {
+    color: #38bdf8;
+    font-size: 20px;
+    margin-bottom: 16px;
+}
+
+.content-card p {
+    color: #c1d0dd;
+    font-size: 14px;
+    line-height: 1.8;
+    margin-bottom: 12px;
+}
+
+.content-card ul {
+    padding-left: 22px;
+    color: #c1d0dd;
+    font-size: 14px;
+    line-height: 2;
+}
+
+.highlight {
+    background: #0b3049;
+    border-left: 3px solid #29b6f6;
+    padding: 17px;
+    border-radius: 5px;
+    margin-top: 17px;
+    color: #c6eaff;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.code-example {
+    background: #06111d;
+    border: 1px solid #29435b;
+    padding: 17px;
+    border-radius: 7px;
+    margin-top: 15px;
+    color: #7dd3fc;
+    font-family: monospace;
+    font-size: 13px;
+    line-height: 1.8;
+    overflow-x: auto;
+}
+
+/* NAVIGATION */
+
+.lesson-navigation {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    margin: 30px 0;
+}
+
+.nav-btn {
+    padding: 13px 21px;
+    border-radius: 7px;
+    border: 1px solid #31516b;
+    background: #10243a;
+    color: white;
+    cursor: pointer;
+    font-size: 13px;
+}
+
+.nav-btn:hover {
+    background: #173d5c;
+}
+
+.nav-btn.next {
+    background: #0284c7;
+    border-color: #0284c7;
+}
+
+.nav-btn.next:hover {
+    background: #0369a1;
+}
+
+.complete-btn {
+    background: #123c36;
+    border: 1px solid #247a60;
+    color: #86efac;
+    padding: 12px 20px;
+    border-radius: 7px;
+    cursor: pointer;
+    font-size: 13px;
+}
+
+.complete-btn:hover {
+    background: #185345;
+}
+
+.complete-btn.done {
+    background: #14532d;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    color: #7891a7;
+    border-top: 1px solid #203b54;
+    font-size: 12px;
+}
+
+/* MOBILE */
+
+@media(max-width:800px) {
+
+    .menu-btn {
+        display: block;
+    }
+
+    .header-links {
+        gap: 12px;
+    }
+
+    .header-links a {
+        font-size: 12px;
+    }
+
+    .sidebar {
+        position: fixed;
+        left: -300px;
+        top: 68px;
+        bottom: 0;
+        z-index: 9;
+        overflow-y: auto;
+        transition: .3s;
+    }
+
+    .sidebar.open {
+        left: 0;
+    }
+
+    .main {
+        padding: 25px 17px;
+    }
+
+    .lesson-heading h1 {
+        font-size: 25px;
+    }
+
+    .video-box {
+        min-height: 220px;
+    }
+}
+
+@media(max-width:450px) {
+    .logo {
+        font-size: 16px;
+    }
+
+    .header-links {
+        gap: 9px;
+    }
+
+    .header-links a {
+        font-size: 11px;
+    }
+
+    .lesson-navigation {
+        flex-wrap: wrap;
+    }
+
+    .nav-btn {
+        flex: 1;
+    }
+}
 </style>
 </head>
+
 <body>
 
 <header>
-<div class="logo">HYDNETWORKERS</div>
+    <button class="menu-btn" onclick="toggleMenu()">☰</button>
+
+    <div class="logo">HYDNETWORKERS</div>
+
+    <div class="header-links">
+        <a href="../index.html">Home</a>
+        <a href="index.html">Courses</a>
+    </div>
 </header>
 
-<section class="hero">
-<h1>CCNA 200-301</h1>
-<p>Complete Cisco Networking Training</p>
-<p>Learn networking fundamentals, routing, switching and practical configurations.</p>
-<a class="demo" href="#syllabus">Explore Course Syllabus</a>
-</section>
+<div class="layout">
 
-<main class="container">
-<h2>Course Overview</h2>
-<div class="module">
-<h3>About This Course</h3>
-<p>Build your networking knowledge from fundamentals to practical Cisco networking configurations. Learn through structured lessons, demonstrations and hands-on lab exercises.</p>
-</div>
+<aside class="sidebar" id="sidebar">
 
-<h2 id="syllabus">Course Syllabus</h2>
+    <div class="course-label">PROFESSIONAL TRAINING</div>
 
-<div class="module">
-<h3>Module 01 — Network Fundamentals</h3>
-<p>Network components, topologies, OSI model, TCP/IP, Ethernet and IPv4/IPv6 basics.</p>
-</div>
+    <h3>CCNA 200-301</h3>
 
-<div class="module">
-<h3>Module 02 — Network Access</h3>
-<p>Switching concepts, VLANs, trunking, spanning tree and wireless fundamentals.</p>
-</div>
+    <div class="sidebar-info">
+        Cisco Certified Network Associate<br>
+        Network Engineering Program
+    </div>
 
-<div class="module">
-<h3>Module 03 — IP Connectivity</h3>
-<p>Routing tables, static routing, default routes and OSPF fundamentals.</p>
-</div>
+    <div class="progress-text">
+        <span>Course Progress</span>
+        <span id="progressPercent">0%</span>
+    </div>
 
-<div class="module">
-<h3>Module 04 — IP Services</h3>
-<p>DHCP, DNS, NAT, NTP, SNMP and network management fundamentals.</p>
-</div>
+    <div class="progress-bg">
+        <div class="progress-fill" id="progressFill"></div>
+    </div>
 
-<div class="module">
-<h3>Module 05 — Security Fundamentals</h3>
-<p>Network security concepts, access control lists, device security and secure management.</p>
-</div>
+    <div class="section-title">MODULE 01 — NETWORK FUNDAMENTALS</div>
 
-<div class="module">
-<h3>Module 06 — Automation and Programmability</h3>
-<p>Network automation concepts, APIs, controllers, JSON and configuration management.</p>
-</div>
+    <ul class="lesson-list" id="lessonList"></ul>
 
-<h2>Free Demo Lessons</h2>
-<div class="module">
-<h3>CCNA Introduction</h3>
-<p>Our first sample lesson will be available here.</p>
-<p>Demo video coming soon.</p>
-</div>
+    <div class="section-title">OTHER MODULES</div>
 
-<h2>Practical Lab Training</h2>
-<div class="module">
-<h3>Cisco Packet Tracer Labs</h3>
-<p>Explore practical networking configurations and topology projects.</p>
-</div>
+    <ul class="lesson-list">
+        <li><button class="lesson-btn locked" disabled>02 — Network Access (Coming Soon)</button></li>
+        <li><button class="lesson-btn locked" disabled>03 — IP Connectivity (Coming Soon)</button></li>
+        <li><button class="lesson-btn locked" disabled>04 — IP Services (Coming Soon)</button></li>
+        <li><button class="lesson-btn locked" disabled>05 — Security Fundamentals (Coming Soon)</button></li>
+        <li><button class="lesson-btn locked" disabled>06 — Automation (Coming Soon)</button></li>
+    </ul>
 
-<p style="margin-top:30px"><a href="../index.html">← Back to HydNetworkers Home</a></p>
+</aside>
+
+<main class="main">
+
+    <div class="breadcrumb">
+        Courses / CCNA 200-301 / <span>Network Fundamentals</span>
+    </div>
+
+    <div class="lesson-heading">
+        <h1 id="lessonTitle">Introduction to Computer Networks</h1>
+
+        <p id="lessonDescription">
+            Understand the basic concepts of computer networking.
+        </p>
+
+        <div class="lesson-meta">
+            <span>MODULE 01</span>
+            <span id="lessonNumber">LESSON 01 OF 08</span>
+            <span>CCNA 200-301</span>
+        </div>
+    </div>
+
+    <section class="video-box">
+
+        <div class="video-content">
+            <div class="play-icon">▶</div>
+            <h3>Video Lesson</h3>
+            <p>
+                Your training video will appear here.
+                Video lessons can be added when your course recordings are ready.
+            </p>
+        </div>
+
+    </section>
+
+    <div id="lessonContent"></div>
+
+    <div class="lesson-navigation">
+
+        <button class="nav-btn" id="previousBtn" onclick="changeLesson(-1)">
+            ← Previous Lesson
+        </button>
+
+        <button class="complete-btn" id="completeBtn" onclick="markComplete()">
+            ✓ Mark as Complete
+        </button>
+
+        <button class="nav-btn next" id="nextBtn" onclick="changeLesson(1)">
+            Next Lesson →
+        </button>
+
+    </div>
+
 </main>
+</div>
 
 <footer>
-© 2026 HydNetworkers Academy. All Rights Reserved.
+    © 2026 HydNetworkers Academy. All Rights Reserved.
 </footer>
+
+<script>
+
+const lessons = [
+
+{
+title: "Introduction to Computer Networks",
+description: "Understand the basic concepts, purpose and importance of computer networking.",
+sections: [
+{
+heading: "What is a Computer Network?",
+text: "A computer network is a group of interconnected devices that communicate and share information using communication links and protocols."
+},
+{
+heading: "Why Do We Need Networks?",
+text: "Networks allow organizations and individuals to exchange data, share resources and access services."
+},
+{
+heading: "Common Network Types",
+list: [
+"LAN — Local Area Network",
+"WAN — Wide Area Network",
+"MAN — Metropolitan Area Network",
+"WLAN — Wireless Local Area Network",
+"PAN — Personal Area Network"
+]
+}
+],
+highlight: "Remember: A network allows two or more devices to communicate and exchange information."
+},
+
+{
+title: "Network Components",
+description: "Learn about the hardware and software components used in computer networks.",
+sections: [
+{
+heading: "Network Devices",
+list: [
+"Router — Connects different IP networks.",
+"Switch — Connects devices within a LAN.",
+"Wireless Access Point — Provides wireless connectivity.",
+"Firewall — Controls network traffic according to security rules.",
+"Server — Provides services and resources to clients."
+]
+},
+{
+heading: "End Devices",
+text: "End devices are the source or destination of network communication. Examples include computers, laptops, printers, smartphones and servers."
+},
+{
+heading: "Network Media",
+text: "Network communication can use copper cables, fiber-optic cables or wireless signals."
+}
+],
+highlight: "Remember: Routers connect networks, while switches commonly connect devices inside a LAN."
+},
+
+{
+title: "Network Topologies",
+description: "Understand how network devices are arranged and connected.",
+sections: [
+{
+heading: "What is Network Topology?",
+text: "Network topology describes the physical or logical arrangement of devices and connections in a network."
+},
+{
+heading: "Common Topologies",
+list: [
+"Star — Devices connect through a central device.",
+"Bus — Devices share a common communication line.",
+"Ring — Devices form a circular connection.",
+"Mesh — Devices have multiple interconnections.",
+"Hybrid — Combines different topology designs."
+]
+},
+{
+heading: "Physical vs Logical Topology",
+text: "Physical topology describes actual device and cable connections. Logical topology describes how data travels through the network."
+}
+],
+highlight: "Remember: Star topology is commonly used in modern Ethernet LANs."
+},
+
+{
+title: "OSI Reference Model",
+description: "Study the seven layers of the OSI networking reference model.",
+sections: [
+{
+heading: "What is the OSI Model?",
+text: "The Open Systems Interconnection model is a seven-layer conceptual framework used to understand network communication."
+},
+{
+heading: "The Seven OSI Layers",
+list: [
+"Layer 7 — Application",
+"Layer 6 — Presentation",
+"Layer 5 — Session",
+"Layer 4 — Transport",
+"Layer 3 — Network",
+"Layer 2 — Data Link",
+"Layer 1 — Physical"
+]
+},
+{
+heading: "Important Layer Functions",
+text: "The Physical layer handles transmission of bits. The Data Link layer handles frames and MAC addressing. The Network layer handles logical addressing and routing. The Transport layer supports end-to-end transport."
+}
+],
+highlight: "Memory tip: All People Seem To Need Data Processing — Application, Presentation, Session, Transport, Network, Data Link, Physical."
+},
+
+{
+title: "TCP/IP Model",
+description: "Understand the TCP/IP architecture and how network communication works.",
+sections: [
+{
+heading: "What is TCP/IP?",
+text: "TCP/IP is the protocol suite used for communication across interconnected networks, including the Internet."
+},
+{
+heading: "Four TCP/IP Layers",
+list: [
+"Application — User-facing network services and protocols.",
+"Transport — End-to-end communication using TCP or UDP.",
+"Internet — Logical addressing and packet routing using IP.",
+"Network Access — Access to the local network media."
+]
+},
+{
+heading: "TCP vs UDP",
+text: "TCP provides connection-oriented, reliable data delivery. UDP provides connectionless transport with lower overhead and no built-in delivery guarantee."
+}
+],
+highlight: "Remember: TCP provides reliability through acknowledgments and retransmissions. UDP does not provide these mechanisms by itself."
+},
+
+{
+title: "Ethernet Fundamentals",
+description: "Learn Ethernet communication, MAC addresses and switching fundamentals.",
+sections: [
+{
+heading: "What is Ethernet?",
+text: "Ethernet is a family of technologies commonly used for wired local area networks."
+},
+{
+heading: "MAC Address",
+text: "A MAC address identifies a network interface at the Data Link layer. Traditional Ethernet MAC addresses are 48 bits long."
+},
+{
+heading: "Ethernet Frames",
+list: [
+"Destination MAC address",
+"Source MAC address",
+"Type or Length field",
+"Payload",
+"Frame Check Sequence"
+]
+},
+{
+heading: "Switching",
+text: "An Ethernet switch learns source MAC addresses and uses its MAC address table to forward frames."
+}
+],
+highlight: "Remember: MAC addresses operate at Layer 2, while IPv4 and IPv6 addresses operate at Layer 3."
+},
+
+{
+title: "IPv4 Addressing",
+description: "Learn IPv4 addresses, subnet masks and network addressing fundamentals.",
+sections: [
+{
+heading: "What is IPv4?",
+text: "IPv4 is a 32-bit logical addressing system represented using four decimal octets separated by dots."
+},
+{
+heading: "IPv4 Address Example",
+text: "An example IPv4 address is 192.168.1.10. Each octet represents eight bits."
+},
+{
+heading: "Subnet Mask",
+text: "A subnet mask identifies the network and host portions of an IPv4 address."
+},
+{
+heading: "Private IPv4 Address Ranges",
+list: [
+"10.0.0.0/8",
+"172.16.0.0/12",
+"192.168.0.0/16"
+]
+}
+],
+highlight: "Remember: IPv4 addresses contain 32 bits. Subnetting helps divide networks into smaller logical networks."
+},
+
+{
+title: "IPv6 Fundamentals",
+description: "Understand IPv6 addressing, notation and the purpose of IPv6.",
+sections: [
+{
+heading: "What is IPv6?",
+text: "IPv6 is the next-generation Internet Protocol. It uses 128-bit addresses and provides a much larger address space than IPv4."
+},
+{
+heading: "IPv6 Address Example",
+text: "2001:0DB8:0000:0000:0000:0000:0000:0001"
+},
+{
+heading: "IPv6 Address Types",
+list: [
+"Global Unicast — Globally routable addresses.",
+"Link-Local — Used for communication on the local link.",
+"Unique Local — Private-style internal addressing.",
+"Multicast — Identifies a group of interfaces.",
+"Anycast — Delivers packets to one member of an assigned group."
+]
+},
+{
+heading: "IPv6 Benefits",
+text: "IPv6 offers a significantly larger address space, supports efficient routing and provides features designed for modern IP networks."
+}
+],
+highlight: "Remember: IPv6 addresses are 128 bits long, compared with 32-bit IPv4 addresses."
+}
+
+];
+
+let currentLesson = 0;
+
+let completed = JSON.parse(
+    localStorage.getItem("hyd_ccna_completed") || "[]"
+);
+
+function renderSidebar() {
+
+    const list = document.getElementById("lessonList");
+
+    list.innerHTML = "";
+
+    lessons.forEach((lesson, index) => {
+
+        const li = document.createElement("li");
+
+        li.innerHTML = `
+            <button class="lesson-btn ${index === currentLesson ? "active" : ""}"
+                onclick="openLesson(${index})">
+
+                <span class="lesson-number">${String(index + 1).padStart(2,"0")}</span>
+
+                <span>${lesson.title}</span>
+
+                <span class="lesson-check">
+                    ${completed.includes(index) ? "✓" : ""}
+                </span>
+
+            </button>
+        `;
+
+        list.appendChild(li);
+
+    });
+
+    updateProgress();
+}
+
+function renderLesson() {
+
+    const lesson = lessons[currentLesson];
+
+    document.getElementById("lessonTitle").textContent = lesson.title;
+
+    document.getElementById("lessonDescription").textContent =
+        lesson.description;
+
+    document.getElementById("lessonNumber").textContent =
+        `LESSON ${String(currentLesson + 1).padStart(2,"0")} OF ${lessons.length}`;
+
+    let html = "";
+
+    lesson.sections.forEach(section => {
+
+        html += `<div class="content-card">`;
+
+        html += `<h2>${section.heading}</h2>`;
+
+        if(section.text) {
+            html += `<p>${section.text}</p>`;
+        }
+
+        if(section.list) {
+
+            html += "<ul>";
+
+            section.list.forEach(item => {
+                html += `<li>${item}</li>`;
+            });
+
+            html += "</ul>";
+
+        }
+
+        html += "</div>";
+
+    });
+
+    html += `
+        <div class="highlight">
+            <strong>KEY TAKEAWAY</strong><br><br>
+            ${lesson.highlight}
+        </div>
+    `;
+
+    document.getElementById("lessonContent").innerHTML = html;
+
+    const completeBtn = document.getElementById("completeBtn");
+
+    if(completed.includes(currentLesson)) {
+        completeBtn.textContent = "✓ Completed";
+        completeBtn.classList.add("done");
+    } else {
+        completeBtn.textContent = "✓ Mark as Complete";
+        completeBtn.classList.remove("done");
+    }
+
+    document.getElementById("previousBtn").disabled =
+        currentLesson === 0;
+
+    document.getElementById("previousBtn").style.opacity =
+        currentLesson === 0 ? ".4" : "1";
+
+    document.getElementById("nextBtn").textContent =
+        currentLesson === lessons.length - 1
+        ? "Finish Module ✓"
+        : "Next Lesson →";
+
+    renderSidebar();
+
+}
+
+function openLesson(index) {
+
+    if(index < 0 || index >= lessons.length) return;
+
+    currentLesson = index;
+
+    renderLesson();
+
+    document.getElementById("sidebar").classList.remove("open");
+
+    window.scrollTo({top: 0, behavior: "smooth"});
+}
+
+function changeLesson(direction) {
+
+    const next = currentLesson + direction;
+
+    if(next >= lessons.length) {
+
+        alert("Congratulations! You have reached the end of Module 01.");
+
+        return;
+
+    }
+
+    openLesson(next);
+
+}
+
+function markComplete() {
+
+    if(!completed.includes(currentLesson)) {
+
+        completed.push(currentLesson);
+
+    } else {
+
+        completed = completed.filter(
+            index => index !== currentLesson
+        );
+
+    }
+
+    localStorage.setItem(
+        "hyd_ccna_completed",
+        JSON.stringify(completed)
+    );
+
+    renderLesson();
+
+}
+
+function updateProgress() {
+
+    const percent = Math.round(
+        (completed.length / lessons.length) * 100
+    );
+
+    document.getElementById("progressPercent").textContent =
+        percent + "%";
+
+    document.getElementById("progressFill").style.width =
+        percent + "%";
+
+}
+
+function toggleMenu() {
+
+    document.getElementById("sidebar").classList.toggle("open");
+
+}
+
+renderLesson();
+
+</script>
 
 </body>
 </html>
